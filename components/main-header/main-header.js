@@ -1,26 +1,34 @@
 import Link from "next/link";
-import logoImg from "../assets/logo.png";
+import logoImg from "../../assets/logo.png";
 import classes from "./main-header.module.css"
+import Image from "next/image";
+import MainHeaderBackround from "../main-header/Main-header-backround";
+import  NavLink  from "./nav-link"
+
 
 function MainHeader() {
+  
   return (
+    <>
+    <MainHeaderBackround />
     <header className={classes.header}>
       <Link className={classes.logo} href="">
-        <img src={logoImg.src} alt="bla-bla-bla" />
+        <Image src={logoImg} alt="bla-bla-bla" priority />
         NextLevel Food
       </Link>
 
       <nav className={classes.nav}>
         <ul>
           <li>
-            <Link href="/meals">Browse Meals</Link>
+            <NavLink href="/meals">Browse Meals</NavLink>
           </li>
           <li>
-            <Link href="/community">Foodies Community</Link>
+          <NavLink href="/community">Foodies Community</NavLink>
           </li>
         </ul>
       </nav>
     </header>
+    </>
   );
 }
 
