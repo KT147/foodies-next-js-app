@@ -3,15 +3,27 @@ import classes from "./page.module.css";
 import { getMeal } from "@/lib/meals";
 import { notFound } from "next/navigation";
 
-export default function MealDetails({params}) {
+export async function generateMetadata({ params }) {
+  const meal = getMeal(params.mealSlug);
 
-    const meal = getMeal(params.mealSlug)
+  if (!meal) {
+    notFound();
+  }
 
-    if (!meal) {
-        notFound()
-    }
+  return {
+    title: meal.title,
+    description: meal.summary,
+  };
+}
 
-    meal.instructions = meal.instructions.replace(/\n/g, '<br />')
+export default function MealDetails({ params }) {
+  const meal = getMeal(params.mealSlug);
+
+  if (!meal) {
+    notFound();
+  }
+
+  meal.instructions = meal.instructions.replace(/\n/g, "<br />");
 
   return (
     <>
@@ -29,9 +41,12 @@ export default function MealDetails({params}) {
         </div>
       </header>
       <main>
-        <p className={classes.instructions} dangerouslySetInnerHTML={{
-            __html: meal.instructions
-        }}></p>
+        <p
+          className={classes.instructions}
+          dangerouslySetInnerHTML={{
+            __html: meal.instructions,
+          }}
+        ></p>
       </main>
     </>
   );
